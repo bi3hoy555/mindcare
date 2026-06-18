@@ -1,0 +1,111 @@
+# docker-compose.yml
+# ─────────────────────────────────────────────────────────────────────
+# Copy .env.example → .env and fill in values before running:
+#   docker-compose up --build
+#
+# NOTE: In production, add a reverse-proxy (nginx/Traefik) in front of
+#       the backend for TLS termination. The backend will redirect HTTP→HTTPS
+#       via HttpsEnforcementMiddleware when not in Development mode.
+# ─────────────────────────────────────────────────────────────────────
+version: "3.9"
+
+services:
+
+# ════════════════════════════════════════════
+#  SQL Server
+# ════════════════════════════════════════════
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: ${SA_PASSWORD}
+      MSSQL_PID:   "Express"
+    ports: ["1433:1433"]
+    volumes: [sqldata:/var/opt/mssql]
+    healthcheck:
+      test: ["CMD", "/opt/mssql-tools/bin/sqlcmd",
+             "-S", "localhost", "-U", "sa", "-P", "${SA_PASSWORD}",
+             "-Q", "SELECT 1"]
+      interval: 10s
+      timeout:  5s
+      retries:  10
+      start_period: 30s
+    restart: unless-stopped
+
+# ════════════════════════════════════════════
+#  AI Service (Python / FastAPI)
+# ════════════════════════════════════════════
+  ai-service:
+    build:
+      context:    ./ai-service
+      dockerfile: Dockerfile
+    ports: ["8000:8000"]
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - MODEL_PATH=transformer_training/checkpoints/best_model
+      - CRISIS_THRESHOLD=${CRISIS_THRESHOLD:-0.35}
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-http://localhost:3000}
+      - DEBUG=false
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout:  10s
+      retries:  5
+      start_period: 60s    # model loading takes time
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 4G       # transformer model is memory-hungry
+
+# ════════════════════════════════════════════
+#  Backend (.NET 8 / ASP.NET Core)
+# ════════════════════════════════════════════
+  backend:
+    build:
+      context:    ./backend
+      dockerfile: Dockerfile
+    ports: ["5000:5000"]
+    environment:
+      - ASPNETCORE_ENVIRONMENT=${ASPNETCORE_ENVIRONMENT:-Production}
+      - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=MentalHealthDB;User=sa;Password=${SA_PASSWORD};TrustServerCertificate=True
+      - JwtSettings__SecretKey=${JWT_SECRET}
+      - JwtSettings__Issuer=MentalHealthAPI
+      - JwtSettings__Audience=MentalHealthClient
+      - JwtSettings__ExpiryHours=${JWT_EXPIRY_HOURS:-24}
+      - AiService__BaseUrl=http://ai-service:8000
+      - AllowedOrigins__0=${FRONTEND_URL:-http://localhost:3000}
+    depends_on:
+      sqlserver:  { condition: service_healthy }
+      ai-service: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 20s
+      timeout:  5s
+      retries:  5
+      start_period: 20s
+    restart: unless-stopped
+
+# ════════════════════════════════════════════
+#  Frontend (React / Nginx)
+# ════════════════════════════════════════════
+  frontend:
+    build:
+      context:    ./frontend
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=${VITE_API_URL:-http://localhost:5000/api/v1}
+    ports: ["3000:80"]
+    depends_on:
+      backend: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80"]
+      interval: 30s
+      timeout:  5s
+      retries:  3
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  sqldata:
+    driver: local

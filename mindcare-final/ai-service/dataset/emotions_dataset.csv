@@ -1,0 +1,121 @@
+text,emotion,language
+أنا سعيد جداً اليوم،  كل حاجة ماشية تمام,happy,ar
+الحمد لله على كل حاجة، أحس بسعادة غامرة,happy,ar
+فرحان جداً بالنتيجة دي، تعبت عليها كتير,happy,ar
+أحبك يا أمي، أنتِ أغلى حاجة عندي,happy,ar
+اليوم أحسن يوم في حياتي، خبر سعيد جداً,happy,ar
+متحمس جداً للمشروع الجديد, حاسس بطاقة عالية,happy,ar
+الحياة جميلة لما تشوف اللي بتحبه مبسوط,happy,ar
+نجحت في الامتحان بتفوق، مبسوط جداً,happy,ar
+اتجوزت النهارده، أسعد يوم في حياتي,happy,ar
+بفكر في حاجات حلوة وبحس بسلام داخلي,happy,ar
+I'm so happy today, everything is going well,happy,en
+This is amazing! I feel so joyful and grateful,happy,en
+Feeling blessed and thankful for everything,happy,en
+Just got great news, I'm over the moon,happy,en
+Life is beautiful when you appreciate the small things,happy,en
+Excited about the new opportunity, can't wait,happy,en
+Had a wonderful day with my family, feeling loved,happy,en
+Passed my exam with flying colors, so proud,happy,en
+In love with life right now, everything feels right,happy,en
+Smiling for no reason, just genuinely happy,happy,en
+حزين جداً ومش قادر أوقف التفكير,sad,ar
+بكيت طول الليل من غير ما أعرف ليه,sad,ar
+حاسس إن محدش بيفهمني ومحتاج حد يسمعني,sad,ar
+خسرت حاجة غالية جداً وقلبي مكسور,sad,ar
+الوحدة بتاكلني من جوه، مفيش حد,sad,ar
+مش قادر أنسى اللي حصل، وجعني جداً,sad,ar
+أيامي كلها رمادية مش في أي حاجة تفرح,sad,ar
+تعبت من كل حاجة وحاسس بإحباط شديد,sad,ar
+البكاء بيريحني بس مش عارف إيه المشكلة,sad,ar
+فقدت صاحبي وحياتي اتغيرت بعده,sad,ar
+I feel so sad and empty inside,sad,en
+Crying myself to sleep again tonight,sad,en
+Nobody understands what I'm going through,sad,en
+Lost something precious and my heart is broken,sad,en
+Feeling so lonely, like nobody cares,sad,en
+Can't stop thinking about what happened, it hurts,sad,en
+Every day feels gray and pointless,sad,en
+Exhausted and deeply disappointed in everything,sad,en
+Tears come without warning, I don't know why,sad,en
+Lost my best friend and nothing feels the same,sad,en
+قلقان جداً من المستقبل ومش قادر أنام,anxious,ar
+خايف أغلط وأخسر كل حاجة,anxious,ar
+قلبي بيخبط بسرعة ومش عارف ليه,anxious,ar
+مش قادر أركز بسبب التوتر الشديد,anxious,ar
+بحس إن في حاجة هتحصل وأنا مش مرتاح,anxious,ar
+المستقبل مخوف وما فيش حاجة مضمونة,anxious,ar
+خايف من رأي الناس في كل حاجة بعملها,anxious,ar
+صحيت الصبح وقلبي يدق بسرعة بدون سبب,anxious,ar
+التفكير الزيادة بيضيقني وما بقدرش أوقفه,anxious,ar
+قبل أي موقف بحس بضغط شديد في صدري,anxious,ar
+Feeling very anxious about the future,anxious,en
+Can't sleep because of constant worrying,anxious,en
+My heart is racing for no apparent reason,anxious,en
+Scared of making mistakes and losing everything,anxious,en
+Unable to concentrate due to overwhelming anxiety,anxious,en
+Something bad is going to happen, I can sense it,anxious,en
+Afraid of what people think about every little thing,anxious,en
+Woke up with heart pounding and hands shaking,anxious,en
+Overthinking everything and can't turn my brain off,anxious,en
+Chest tightness before every social situation,anxious,en
+مضغوط جداً من الشغل وحاسس بإرهاق كامل,stressed,ar
+الضغط فوق طاقتي وما فيش وقت لأي حاجة,stressed,ar
+كل حاجة على دماغي في وقت واحد وزهقت,stressed,ar
+المواعيد النهائية بتضغط عليا وما بقدرش أنام,stressed,ar
+جسمي تعبان من الضغط المستمر بدون راحة,stressed,ar
+مش قادر أوازن بين الشغل والحياة الشخصية,stressed,ar
+الواجبات والمسؤوليات أكتر من طاقتي,stressed,ar
+كل يوم نفس الروتين المرهق بدون توقف,stressed,ar
+محتاج إجازة بس مفيش وقت خالص,stressed,ar
+الإجهاد بيأثر على صحتي وتركيزي,stressed,ar
+I'm completely overwhelmed with work,stressed,en
+Too much pressure and not enough time for anything,stressed,en
+Everything is piling up and I can't cope,stressed,en
+Deadlines are killing me, I can't sleep,stressed,en
+My body is exhausted from constant pressure,stressed,en
+Can't find balance between work and personal life,stressed,en
+Responsibilities are way beyond my capacity,stressed,en
+Same draining routine every day without rest,stressed,en
+Desperately need a break but there's no time,stressed,en
+Burnout is affecting my health and focus,stressed,en
+أنا زعلان جداً ومش قادر أتحكم في ردود أفعالي,angry,ar
+الموقف ده محدش يقبله، تعصبت أوي,angry,ar
+غضبت من الظلم اللي بيحصل,angry,ar
+مش قادر أسكت على الكلام ده تعصب,angry,ar
+انفجرت من التوتر المتراكم,angry,ar
+الإهمال والتجاهل بيجنني,angry,ar
+لازم الحق يرجع مش هسيب الموضوع,angry,ar
+تعصبت من الكذب والنفاق اللي شفته,angry,ar
+مش قادر أتسامح في الظلم ده,angry,ar
+الغضب بيتحكم فيا دلوقتي,angry,ar
+I'm so angry I can't control my reactions,angry,en
+This situation is unacceptable, I'm furious,angry,en
+The injustice makes my blood boil,angry,en
+Can't stay silent about what happened,angry,en
+All my frustration exploded at once,angry,en
+Being ignored and dismissed makes me livid,angry,en
+I will fight for what's right, this is wrong,angry,en
+The lies and hypocrisy infuriate me,angry,en
+Can't forgive this injustice,angry,en
+Anger is controlling me right now,angry,en
+أنا عادي مش في أي حاجة خاص,neutral,ar
+اليوم عادي زي أي يوم تاني,neutral,ar
+الأمور ماشية بشكل عادي بدون حاجة مميزة,neutral,ar
+مش حاسس بحاجة معينة دلوقتي,neutral,ar
+يوم تاني في الشغل ماشي أوكي,neutral,ar
+عامل كويس، لا كتير ولا قليل,neutral,ar
+بفكر في حاجات عادية بس,neutral,ar
+الوضع ثابت مش في تغيير,neutral,ar
+أنا أوكي مش محتاج حاجة,neutral,ar
+الأيام بتجري بشكل عادي,neutral,ar
+Just a regular day, nothing special,neutral,en
+Feeling okay, not good or bad,neutral,en
+Everything is going as expected,neutral,en
+Nothing in particular on my mind,neutral,en
+Just another day at work, it's fine,neutral,en
+Doing alright, can't complain really,neutral,en
+Thinking about ordinary things,neutral,en
+Situation is stable, no changes,neutral,en
+I'm okay, nothing to worry about,neutral,en
+Days are passing by normally,neutral,en

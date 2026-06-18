@@ -1,0 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+* { direction: rtl; }
+body { font-family: 'Cairo', sans-serif; background: #FBF9FF; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: rgba(114,9,183,.2); border-radius: 99px; }

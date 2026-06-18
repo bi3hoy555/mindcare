@@ -1,0 +1,47 @@
+# ══════════════════════════════════════════════
+#  Mental Health Platform — ML/NLP Requirements
+#  Install: pip install -r requirements_ml.txt
+# ══════════════════════════════════════════════
+
+# ── Core API ──────────────────────────────────
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+pydantic==2.7.1
+python-dotenv==1.0.1
+
+# ── Anthropic (chat) ──────────────────────────
+anthropic==0.28.0
+
+# ── Transformers (fine-tuning) ────────────────
+torch>=2.2.0
+transformers>=4.40.0
+datasets>=2.19.0
+tokenizers>=0.19.0
+accelerate>=0.30.0
+evaluate>=0.4.1
+
+# ── ML / Baseline ─────────────────────────────
+scikit-learn>=1.4.0
+joblib>=1.4.0
+numpy>=1.26.0
+pandas>=2.2.0
+
+# ── Arabic NLP ────────────────────────────────
+pyarabic>=0.6.15         # Arabic normalization
+emoji>=2.11.0             # Emoji handling
+langdetect>=1.0.9         # Language detection
+
+# ── Visualization ─────────────────────────────
+matplotlib>=3.8.0
+seaborn>=0.13.0
+
+# ── Utilities ─────────────────────────────────
+tqdm>=4.66.0
+httpx>=0.27.0
+
+# ══════════════════════════════════════════════
+#  GPU Training (optional — install separately)
+# ══════════════════════════════════════════════
+# For RTX GPU:
+#   pip install torch==2.2.0+cu121 -f https://download.pytorch.org/whl/torch_stable.html
+#   pip install bitsandbytes  # for 8-bit quantization
