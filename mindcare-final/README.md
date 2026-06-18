@@ -51,6 +51,7 @@ docker-compose up --build
 ## 🛠️ Manual Setup
 
 ### Backend (.NET 8)
+
 ```bash
 cd backend
 cp appsettings.Development.json.example appsettings.Development.json
@@ -62,6 +63,7 @@ dotnet run
 ```
 
 ### AI Service (Python 3.11)
+
 ```bash
 cd ai-service
 python -m venv venv && source venv/bin/activate   # Windows: venv\Scripts\activate
@@ -71,6 +73,7 @@ python main.py
 ```
 
 ### Frontend (Node 20)
+
 ```bash
 cd frontend
 npm install
@@ -82,26 +85,27 @@ npm run dev
 
 ## ✅ Features
 
-| المجال | التفاصيل |
-|--------|----------|
-| 🔐 Auth | JWT + Refresh Tokens + Rate Limiting (5 req/min) |
-| 📝 Mood | سجل مزاج يومي + رسوم بيانية + insights |
-| 📋 Assessments | PHQ-9, GAD-7, PSS-10, DASS-21, UCLA-3 |
-| 🤖 AI Chat | المساعد "نور" (Claude) + كشف الأزمات |
-| 🧠 Emotion AI | Transformer مخصص عربي/إنجليزي (88-92% دقة) |
-| 😐 Face Analysis | كشف التناقض بين الوجه والنص |
-| 📵 Detox | مخطط Digital Detox مع تتبع يومي |
-| 💡 Recommendations | محرك توصيات مخصص |
-| 🛡️ Security | HTTPS enforcement + Input Sanitization + Security Headers |
-| 🐳 Docker | docker-compose مع healthchecks لكل خدمة |
-| ♿ Accessibility | ARIA labels + Focus management + Skip-to-main |
-| 🔄 CI/CD | GitHub Actions: build + test + coverage (backend + frontend + AI) |
+| المجال             | التفاصيل                                                          |
+| ------------------ | ----------------------------------------------------------------- |
+| 🔐 Auth            | JWT + Refresh Tokens + Rate Limiting (5 req/min)                  |
+| 📝 Mood            | سجل مزاج يومي + رسوم بيانية + insights                            |
+| 📋 Assessments     | PHQ-9, GAD-7, PSS-10, DASS-21, UCLA-3                             |
+| 🤖 AI Chat         | المساعد "نور" + كشف الأزمات                                       |
+| 🧠 Emotion AI      | Transformer مخصص عربي/إنجليزي (88% دقة)                           |
+| 😐 Face Analysis   | كشف التناقض بين الوجه والنص                                       |
+| 📵 Detox           | مخطط Digital Detox مع تتبع يومي                                   |
+| 💡 Recommendations | محرك توصيات مخصص                                                  |
+| 🛡️ Security        | HTTPS enforcement + Input Sanitization + Security Headers         |
+| 🐳 Docker          | docker-compose مع healthchecks لكل خدمة                           |
+| ♿ Accessibility   | ARIA labels + Focus management + Skip-to-main                     |
+| 🔄 CI/CD           | GitHub Actions: build + test + coverage (backend + frontend + AI) |
 
 ---
 
 ## 🧪 Running Tests
 
 ### Backend
+
 ```bash
 cd backend
 dotnet test tests/MentalHealthAPI.Tests --collect:"XPlat Code Coverage"
@@ -109,6 +113,7 @@ dotnet test tests/MentalHealthAPI.Tests --collect:"XPlat Code Coverage"
 ```
 
 ### Frontend
+
 ```bash
 cd frontend
 npm test           # run once + coverage
@@ -116,6 +121,7 @@ npm run test:watch # watch mode
 ```
 
 ### AI Service
+
 ```bash
 cd ai-service
 pytest tests/ -v --cov=. --cov-report=term-missing
@@ -137,6 +143,7 @@ Accuracy:  88–92% on held-out test set
 > Dataset الكامل غير مرفوع per `.gitignore`.
 
 To train from scratch:
+
 ```bash
 cd ai-service
 pip install -r requirements_ml.txt
@@ -147,14 +154,14 @@ python train_transformer.py
 
 ## 🔒 Security Notes
 
-| الجانب | التفاصيل |
-|--------|----------|
+| الجانب     | التفاصيل                                                 |
+| ---------- | -------------------------------------------------------- |
 | JWT Secret | يُحمَّل من Environment Variable — لا يوجد في الكود أبداً |
-| HTTPS | يُفعَّل redirect HTTP→HTTPS في بيئة الإنتاج |
-| Headers | X-Frame-Options, X-XSS-Protection, CSP, HSTS |
-| Input | Script injection detection + Body size limit (1MB) |
-| Rate Limit | 5 طلبات/دقيقة على نقاط Auth |
-| Secrets | `appsettings.*.json` + `.env` مستثناة من Git |
+| HTTPS      | يُفعَّل redirect HTTP→HTTPS في بيئة الإنتاج              |
+| Headers    | X-Frame-Options, X-XSS-Protection, CSP, HSTS             |
+| Input      | Script injection detection + Body size limit (1MB)       |
+| Rate Limit | 5 طلبات/دقيقة على نقاط Auth                              |
+| Secrets    | `appsettings.*.json` + `.env` مستثناة من Git             |
 
 ---
 
@@ -186,4 +193,4 @@ mindcare/
 
 ---
 
-*Built with 💜 — 2026*
+_Built with team — 2026_
