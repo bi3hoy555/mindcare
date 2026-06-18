@@ -4,6 +4,7 @@ Chat service — يستخدم الموديل المحلي المدرّب (نور
 الموديل يُحمَّل مرة واحدة عند بدء التشغيل ويخدم كل الطلبات.
 عند غياب الموديل، يُستخدم نظام تطابق الأنماط المدمج (fallback).
 """
+import os
 import re
 import random
 import logging
@@ -176,7 +177,10 @@ _tokenizer: Optional[AutoTokenizer]          = None
 _model:     Optional[AutoModelForCausalLM]   = None
 _device:    str                              = "cpu"
 
-MODEL_DIR = Path(__file__).parent.parent / "nour_model"
+BASE_DIR = Path(__file__).resolve().parent.parent
+MODEL_DIR = Path(os.getenv("NOUR_MODEL_PATH", BASE_DIR / "nour_model"))
+if not MODEL_DIR.is_absolute():
+    MODEL_DIR = (BASE_DIR / MODEL_DIR).resolve()
 
 
 def _load_model():

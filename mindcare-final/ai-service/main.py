@@ -65,18 +65,28 @@ async def lifespan(app: FastAPI):
     logger.info("=" * 56)
 
     # ── Find best available model path ───────────────────────────
+    base_dir = Path(__file__).resolve().parent
     model_path = os.getenv("MODEL_PATH", "")
-    candidates = [
-        model_path,
-        "transformer_training/checkpoints/best_model",
-        "transformer_training/checkpoints/camelbert_run1/best_model",
-        "transformer_training/checkpoints/xlm_run1/best_model",
-    ]
-    # Find first existing path
+    candidate_paths = []
+    for p in [model_path,
+              "transformer_training/checkpoints/best_model",
+              "transformer_training/checkpoints/camelbert_run1/best_model",
+              "transformer_training/checkpoints/xlm_run1/best_model"]:
+        if not p:
+            continue
+        path = Path(p)
+        if not path.is_absolute():
+            path = base_dir / path
+        candidate_paths.append(path)
+
+    logger.info("Looking for emotion model in the following locations:")
+    for path in candidate_paths:
+        logger.info(f"  - {path}")
+
     resolved_path = None
-    for p in candidates:
-        if p and Path(p).exists():
-            resolved_path = p
+    for path in candidate_paths:
+        if path.exists():
+            resolved_path = path
             break
 
     if resolved_path:

@@ -36,7 +36,7 @@ cd mindcare
 
 # 2. إعداد البيئة
 cp .env.example .env
-# عدّل .env: SA_PASSWORD, JWT_SECRET (64+ حرف), ANTHROPIC_API_KEY
+
 
 # 3. تشغيل
 docker-compose up --build
@@ -68,7 +68,7 @@ dotnet run
 cd ai-service
 python -m venv venv && source venv/bin/activate   # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env   # أضف ANTHROPIC_API_KEY
+cp .env.example .env
 python main.py
 ```
 
@@ -77,7 +77,7 @@ python main.py
 ```bash
 cd frontend
 npm install
-cp .env.example .env.local   # عدّل VITE_API_URL
+cp .env.example .env.local
 npm run dev
 ```
 
